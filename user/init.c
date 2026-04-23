@@ -23,7 +23,12 @@ main(void)
   dup(0);  // stdout
   dup(0);  // stderr
 
+  printf("LAB6: /init ja esta rodando em userspace\n");
+
   for(;;){
+
+    printf("LAB6: /init iria criar o shell\n");
+
     printf("init: starting sh\n");
     pid = fork();
     if(pid < 0){

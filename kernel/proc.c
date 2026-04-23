@@ -223,10 +223,12 @@ userinit(void)
 
   p = allocproc();
   initproc = p;
+  printf("LAB6: userinit criou processo PID=%d\n", p->pid);
   
   p->cwd = namei("/");
 
   p->state = RUNNABLE;
+  printf("LAB6:processo PID=%d marcado como RUNNABLW\n", p->pid);
 
   release(&p->lock);
 }
@@ -508,6 +510,7 @@ forkret(void)
   extern char userret[];
   static int first = 1;
   struct proc *p = myproc();
+  printf("LAB6: processo PID=%d chegou em forkret\n", myproc()->pid);
 
   // Still holding p->lock from scheduler.
   release(&p->lock);

@@ -15,6 +15,7 @@ main()
     printfinit();
     printf("\n");
     printf("xv6 kernel is booting\n");
+    printf("LAB6: main hart=%d entrou no kernel em modo supervisor\n", cpuid());
     printf("\n");
     kinit();         // physical page allocator
     kvminit();       // create kernel page table
@@ -29,6 +30,8 @@ main()
     fileinit();      // file table
     virtio_disk_init(); // emulated hard disk
     userinit();      // first user process
+    printf("LAB6: userinit retornou para a main no hart=%d\n", cpuid());
+
     __sync_synchronize();
     started = 1;
   } else {

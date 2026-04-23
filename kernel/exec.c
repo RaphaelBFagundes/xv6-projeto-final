@@ -46,8 +46,12 @@ kexec(char *path, char **argv)
 
   // Read the ELF header.
   if(readi(ip, 0, (uint64)&elf, 0, sizeof(elf)) != sizeof(elf))
-    goto bad;
-
+  
+  goto bad;
+  
+  printf("LAB6: exec path=%s\n", path);
+  printf("LAB6: exec PID=%d\n", myproc() ->pid);
+  printf("LAB6: exec ELF entry=0x%lx\n", elf.entry);
   // Is this really an ELF file?
   if(elf.magic != ELF_MAGIC)
     goto bad;
@@ -134,6 +138,9 @@ kexec(char *path, char **argv)
   p->trapframe->epc = elf.entry;  // initial program counter = ulib.c:start()
   p->trapframe->sp = sp; // initial stack pointer
   proc_freepagetable(oldpagetable, oldsz);
+
+  printf("LAB6: exec stack pointer final=0x%lx\n", sp);
+  printf("LAB6: exec argc=%ld\n", argc);
 
   return argc; // this ends up in a0, the first argument to main(argc, argv)
 
